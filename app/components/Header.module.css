@@ -1,0 +1,170 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--header-h);
+  background: var(--color-header);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.logo img {
+  width: 182px;
+  height: 65px;
+  object-fit: cover;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  justify-content: space-between;
+  margin-left: clamp(40px, 12vw, 178px);
+}
+
+.links {
+  display: flex;
+  gap: 33px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.links a {
+  line-height: 52px;
+  transition: color 0.2s;
+}
+
+.links a:hover {
+  color: var(--color-primary);
+}
+
+.cta {
+  width: 140px;
+}
+
+.toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.bar {
+  width: 24px;
+  height: 2px;
+  background: var(--color-text);
+  transition:
+    transform 0.35s cubic-bezier(0.65, 0, 0.35, 1),
+    opacity 0.2s ease;
+}
+
+/* Burger → X: las barras de arriba y abajo se cruzan en el centro (2px de alto + 5px de gap = 7px) */
+.toggleOpen .bar:nth-child(2) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.toggleOpen .bar:nth-child(3) {
+  opacity: 0;
+}
+
+.toggleOpen .bar:nth-child(4) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+@media (max-width: 900px) {
+  .toggle {
+    display: flex;
+  }
+
+  /* Menú a pantalla completa debajo del header (el botón X queda siempre visible) */
+  .nav {
+    position: fixed;
+    inset: var(--header-h) 0 0;
+    margin: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 32px;
+    padding: 32px var(--gutter) 40px;
+    overflow-y: auto;
+    background: var(--color-header);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-12px);
+    transition:
+      opacity 0.35s ease,
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 0.35s;
+  }
+
+  .navOpen {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+      opacity 0.35s ease,
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s;
+  }
+
+  .links {
+    flex-direction: column;
+    gap: 8px;
+    font-size: 24px;
+  }
+
+  /* Los links y el botón entran en cascada al abrir */
+  .links li,
+  .cta {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  .navOpen .links li,
+  .navOpen .cta {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.45s ease,
+      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.2s,
+      color 0.2s,
+      border-color 0.2s;
+  }
+
+  .navOpen .links li:nth-child(1) { transition-delay: 0.08s; }
+  .navOpen .links li:nth-child(2) { transition-delay: 0.13s; }
+  .navOpen .links li:nth-child(3) { transition-delay: 0.18s; }
+  .navOpen .links li:nth-child(4) { transition-delay: 0.23s; }
+  .navOpen .links li:nth-child(5) { transition-delay: 0.28s; }
+  .navOpen .cta { transition-delay: 0.33s, 0.33s, 0s, 0s, 0s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar,
+  .nav,
+  .navOpen,
+  .links li,
+  .cta {
+    transition: none !important;
+  }
+
+  .nav,
+  .links li,
+  .cta {
+    transform: none !important;
+  }
+}

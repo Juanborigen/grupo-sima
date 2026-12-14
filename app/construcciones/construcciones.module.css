@@ -1,0 +1,570 @@
+/* Página Construcciones (Figma: frame "construcciones") */
+.cover {
+  object-fit: cover;
+}
+
+.kicker,
+.kickerDark {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.kickerDark {
+  color: var(--color-text-muted);
+}
+
+.title,
+.titleLight {
+  margin-top: 20px;
+  font-size: clamp(28px, 3vw, 35px);
+  font-weight: 500;
+  line-height: 39px;
+  color: var(--color-text);
+}
+
+.titleLight {
+  color: #fff;
+}
+
+.title strong,
+.titleLight strong {
+  display: block;
+  font-weight: 700;
+}
+
+.titleLight strong {
+  font-weight: 600;
+}
+
+/* Presentación */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 646px;
+  background: #101213;
+  color: #fff;
+}
+
+.heroCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 126px 30px 60px max(var(--gutter), calc((100vw - 1512px) / 2 + 114px));
+}
+
+.heroTitle {
+  max-width: 550px;
+  font-size: clamp(38px, 4vw, 54px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -1px;
+}
+
+.heroTitle strong {
+  font-weight: 700;
+}
+
+/* Caret del efecto máquina de escribir */
+.caret {
+  position: relative;
+  display: inline-block;
+  width: 0;
+}
+
+.caret::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  bottom: -0.1em;
+  width: 3px;
+  height: 0.9em;
+  background: currentColor;
+  animation: caret 0.8s steps(1) infinite;
+}
+
+@keyframes caret {
+  50% { opacity: 0; }
+}
+
+/* Caracteres que aún no se escribieron: ocupan su lugar sin verse */
+.pending {
+  color: transparent;
+}
+
+/* Texto y botón: aparecen con un fade al terminar de escribirse el título */
+.heroAfter {
+  display: contents;
+}
+
+.heroAfter > * {
+  opacity: 0;
+}
+
+/* Más específico que .heroCta para no perder el fade; conserva las transiciones del hover */
+.heroAfter[data-visible="true"] > * {
+  opacity: 1;
+  transition: opacity 0.8s ease, background-color 0.2s, color 0.2s;
+}
+
+.heroAfter[data-visible="true"] > :nth-child(2) {
+  transition-delay: 0.15s, 0s, 0s;
+}
+
+.heroText {
+  max-width: 470px;
+  font-size: clamp(17px, 1.5vw, 20px);
+  font-weight: 500;
+  line-height: 28px;
+}
+
+.heroCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  margin-top: 12px;
+  padding: 0 33px;
+  border-radius: 24px;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  color: #101213;
+  white-space: nowrap;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.heroCta:hover {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.heroMedia {
+  position: relative;
+  min-height: 360px;
+}
+
+/* Sobre construcciones */
+.about {
+  padding: 40px 0 120px;
+  background: var(--color-cream);
+}
+
+.aboutGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 113px 98px;
+}
+
+.aboutText {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 36px;
+  font-size: 14px;
+  line-height: 18px;
+  text-align: justify;
+}
+
+.slider {
+  position: relative;
+  width: 100%;
+  max-width: 521px;
+  aspect-ratio: 521 / 640;
+  overflow: hidden;
+  align-self: center;
+}
+
+.slide {
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.slideActive {
+  opacity: 1;
+}
+
+.dots {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  display: flex;
+  gap: 8px;
+  transform: translateX(-50%);
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.dotActive {
+  background: var(--color-text);
+}
+
+.services {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.serviceList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid #d5d4d0;
+}
+
+.service {
+  display: flex;
+  gap: 22px;
+  min-height: 152px;
+  padding: 25px 0 20px;
+  border-top: 1px solid #d5d4d0;
+  transition:
+    background-color 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    gap 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Servicio activo: el que corresponde a la foto visible del slider */
+.serviceActive,
+.service:hover {
+  padding-left: 11px;
+  gap: 28px;
+  background: #ececec;
+}
+
+.serviceNumber {
+  padding-top: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+.serviceBody {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.serviceTitle {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 21px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #101213;
+}
+
+.serviceText {
+  max-width: 470px;
+  font-size: 15px;
+  line-height: 20px;
+}
+
+/* Continuidad */
+.continuity {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  min-height: 357px;
+  padding: 93px var(--gutter) 60px;
+  overflow: hidden;
+  color: #fff;
+}
+
+.continuityShade {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.continuityInner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  max-width: 867px;
+  text-align: center;
+}
+
+.continuityInner .kicker {
+  font-weight: 500;
+}
+
+.continuityTitle {
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 500;
+  line-height: 1.17;
+}
+
+.continuityTitle strong {
+  display: block;
+  font-weight: 700;
+}
+
+.continuityCta {
+  height: 42px;
+  border-radius: 24px;
+  font-size: 14px;
+}
+
+/* Para quién trabajamos */
+.clientsSection {
+  padding: 0 var(--gutter) 15px;
+  background: #fff;
+}
+
+.clientsPanel {
+  max-width: 1287px;
+  margin: 0 auto;
+  padding: 82px clamp(20px, 5vw, 76px) 107px clamp(20px, 3.5vw, 46px);
+  background: var(--color-cream);
+}
+
+.clients {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 221px));
+  gap: 15px;
+  margin: 38px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.client {
+  display: flex;
+  flex-direction: column;
+  min-height: 403px;
+  border: 1px solid #d5d4d0;
+  background: var(--color-cream);
+  transition: box-shadow 0.25s, border-color 0.25s, transform 0.25s;
+}
+
+.clientMedia {
+  position: relative;
+  height: 179px;
+  overflow: hidden;
+}
+
+.clientBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 17px 24px 19px;
+}
+
+.clientTitle {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 19px;
+  color: #101213;
+}
+
+.clientText {
+  font-size: 14px;
+  line-height: 19px;
+}
+
+.clientMore {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: auto;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.25s, transform 0.25s;
+}
+
+.client:hover {
+  border-color: transparent;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.client:hover .clientMore {
+  opacity: 1;
+  transform: none;
+}
+
+/* Cómo trabajamos */
+.process {
+  padding: 102px 0 92px;
+  background: #101213;
+  color: #fff;
+}
+
+.processHead {
+  display: grid;
+  grid-template-columns: minmax(0, 500px) minmax(0, 443px);
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.processIntro {
+  padding-top: 27px;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.stages {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 292px));
+  margin: 72px 0 0;
+  padding: 37px 0 0;
+  list-style: none;
+}
+
+/* Línea de proceso */
+.stages::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #398edb;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.6s cubic-bezier(0.45, 0.05, 0.55, 0.95);
+}
+
+.stages[data-visible="true"]::before {
+  transform: scaleX(1);
+}
+
+.stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 17px;
+  min-height: 211px;
+  padding: 0 28px 0 32px;
+  border-left: 1px solid #494949;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+/*
+ * Cada etapa aparece cuando la línea llega a su posición (0, 25, 50 y 75% del ancho).
+ * Los retrasos salen de resolver la curva de la línea para esos puntos:
+ * si se cambia la duración o el ease de .stages::before, recalcularlos.
+ */
+.stage:nth-child(2) { transition-delay: 0.55s; }
+.stage:nth-child(3) { transition-delay: 0.8s; }
+.stage:nth-child(4) { transition-delay: 1.05s; }
+
+.stages[data-visible="true"] .stage {
+  opacity: 1;
+}
+
+.milestone {
+  position: absolute;
+  top: -42px;
+  left: -6px;
+}
+
+.stageNumber {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+.stageTitle {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.stageText {
+  font-size: 15px;
+  line-height: 21px;
+}
+
+@media (max-width: 1100px) {
+  .clients {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .hero,
+  .aboutGrid,
+  .processHead {
+    grid-template-columns: 1fr;
+  }
+
+  .heroCopy {
+    padding: 64px var(--gutter) 48px;
+  }
+
+  .aboutGrid {
+    gap: 40px;
+  }
+
+  .aboutText {
+    padding-top: 0;
+  }
+
+  .slider {
+    max-width: none;
+    aspect-ratio: 4 / 3;
+  }
+
+  .stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 40px;
+  }
+
+  .stages::before,
+  .milestone {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .clients,
+  .stages {
+    grid-template-columns: 1fr;
+  }
+
+  .clientMore {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret {
+    display: none;
+  }
+
+  .heroAfter > *,
+  .stage {
+    opacity: 1;
+    transition: none;
+  }
+
+  .stages::before {
+    transform: none;
+    transition: none;
+  }
+}

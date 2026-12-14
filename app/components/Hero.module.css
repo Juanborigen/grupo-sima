@@ -1,0 +1,62 @@
+/* En Figma el hero mide 782px incluyendo los 87px del header */
+.hero {
+  position: relative;
+  min-height: calc(782px - var(--header-h));
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  color: #fff;
+}
+
+.bg {
+  object-fit: cover;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    101.99deg,
+    rgba(25, 97, 175, 0.6) 17.718%,
+    rgba(81, 77, 77, 0.48) 89.575%
+  );
+}
+
+.content {
+  position: relative;
+  padding-bottom: 40px;
+}
+
+.title {
+  max-width: 622px;
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.083;
+  font-weight: 500;
+}
+
+.title strong {
+  display: block;
+  font-weight: 700;
+}
+
+.subtitle {
+  margin-top: 17px;
+  font-size: clamp(16px, 1.6vw, 20px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.cta {
+  margin-top: 25px;
+  width: 271px;
+}
+
+@media (max-width: 600px) {
+  .hero {
+    min-height: 560px;
+  }
+
+  .cta {
+    width: auto;
+  }
+}

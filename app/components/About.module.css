@@ -1,0 +1,180 @@
+.section {
+  background: var(--color-cream);
+  padding: 59px 0 90px;
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr;
+  gap: 32px 40px;
+  align-items: end;
+}
+
+.lead {
+  max-width: 387px;
+  padding-bottom: 6px;
+  font-size: 15px;
+  line-height: 20px;
+  text-align: justify;
+}
+
+.leadStrong {
+  font-weight: 500;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin: 34px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-border);
+  background: #fff;
+  cursor: pointer;
+  transition: background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+/* Color de fondo de cada card al hacer hover */
+.toneDark { --hover-bg: #000; }
+.toneBlue { --hover-bg: var(--color-primary); }
+.toneGray { --hover-bg: var(--color-sand); --hover-color: var(--color-ink); }
+
+.card:hover,
+.card:focus-within {
+  background: var(--hover-bg);
+  border-color: var(--hover-bg);
+  box-shadow: 0 14px 30px rgba(15, 22, 32, 0.08);
+}
+
+.media {
+  position: relative;
+  height: 264px;
+  background: #d9d9d9;
+}
+
+.media img {
+  object-fit: cover;
+}
+
+.body {
+  flex: 1;
+  padding: 0 27px;
+}
+
+.number {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  line-height: 52px;
+  color: #000;
+}
+
+.title {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  line-height: 52px;
+  text-transform: uppercase;
+  color: #000;
+}
+
+.text {
+  font-size: 17px;
+  line-height: 22px;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.number,
+.title,
+.text,
+.link {
+  transition: color 0.3s;
+}
+
+.card:hover :is(.number, .title, .text, .link),
+.card:focus-within :is(.number, .title, .text, .link) {
+  color: var(--hover-color, #fff);
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 12px 27px 0;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  line-height: 52px;
+  color: var(--color-ink);
+  outline: none;
+}
+
+/* Link estirado: cubre toda la card */
+.link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.link:focus-visible::after {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.linkLabel {
+  text-decoration: underline transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  transition: text-decoration-color 0.3s;
+}
+
+.card:hover .linkLabel,
+.card:focus-within .linkLabel {
+  text-decoration-color: currentColor;
+}
+
+.link img {
+  transition: transform 0.3s, filter 0.3s;
+}
+
+.card:hover .link img,
+.card:focus-within .link img {
+  transform: translateX(6px);
+  filter: brightness(0) invert(1);
+}
+
+/* En la card gris el texto queda oscuro: la flecha mantiene su color original */
+.toneGray:hover .link img,
+.toneGray:focus-within .link img {
+  filter: none;
+}
+
+@media (max-width: 1100px) {
+  .intro {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .intro > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 900px) {
+  .cards {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+  }
+
+  .intro {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,166 @@
+.section {
+  background: #000;
+  color: #fff;
+  padding: 32px 0 70px;
+  min-height: 542px;
+}
+
+.eyebrow,
+.title {
+  color: #fff;
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 468px);
+  gap: 32px 60px;
+  margin-right: 60px;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+  padding-top: 52px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 19px;
+  text-align: justify;
+}
+
+.text strong {
+  font-weight: 600;
+}
+
+.textLight {
+  font-weight: 400;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 84px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  min-height: 191px;
+  padding: 0 24px 0 16px;
+}
+
+.step + .step::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 18px;
+  height: 150px;
+  width: 1px;
+  background: rgba(73, 73, 73, 0.2);
+}
+
+.step:first-child {
+  padding-left: 16px;
+}
+
+.number {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  line-height: 52px;
+}
+
+.stepTitle {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 52px;
+}
+
+.stepBody {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Texto del paso: aparece con fade in up al hacer hover */
+.stepText {
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 23px;
+  color: rgba(255, 255, 255, 0.85);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.step:hover .stepText {
+  opacity: 1;
+  transform: none;
+}
+
+/* Sin hover (pantallas táctiles) el texto se muestra siempre */
+@media (hover: none) {
+  .stepText {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stepText {
+    transition: opacity 0.2s;
+    transform: none;
+  }
+}
+
+.icon {
+  display: flex;
+  flex-shrink: 0;
+  margin-left: 12px;
+  margin-top: 8px;
+}
+
+@media (max-width: 900px) {
+  .intro {
+    grid-template-columns: 1fr;
+    margin-right: 0;
+  }
+
+  .text {
+    padding-top: 0;
+  }
+
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 48px;
+    row-gap: 24px;
+  }
+
+  .step {
+    min-height: 120px;
+  }
+
+  .step:nth-child(3)::before {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .step {
+    min-height: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 8px 0;
+  }
+
+  .step::before {
+    display: none;
+  }
+}
