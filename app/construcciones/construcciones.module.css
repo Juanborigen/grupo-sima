@@ -68,52 +68,6 @@
   font-weight: 700;
 }
 
-/* Caret del efecto máquina de escribir */
-.caret {
-  position: relative;
-  display: inline-block;
-  width: 0;
-}
-
-.caret::after {
-  content: "";
-  position: absolute;
-  left: 2px;
-  bottom: -0.1em;
-  width: 3px;
-  height: 0.9em;
-  background: currentColor;
-  animation: caret 0.8s steps(1) infinite;
-}
-
-@keyframes caret {
-  50% { opacity: 0; }
-}
-
-/* Caracteres que aún no se escribieron: ocupan su lugar sin verse */
-.pending {
-  color: transparent;
-}
-
-/* Texto y botón: aparecen con un fade al terminar de escribirse el título */
-.heroAfter {
-  display: contents;
-}
-
-.heroAfter > * {
-  opacity: 0;
-}
-
-/* Más específico que .heroCta para no perder el fade; conserva las transiciones del hover */
-.heroAfter[data-visible="true"] > * {
-  opacity: 1;
-  transition: opacity 0.8s ease, background-color 0.2s, color 0.2s;
-}
-
-.heroAfter[data-visible="true"] > :nth-child(2) {
-  transition-delay: 0.15s, 0s, 0s;
-}
-
 .heroText {
   max-width: 470px;
   font-size: clamp(17px, 1.5vw, 20px);
@@ -553,11 +507,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .caret {
-    display: none;
-  }
-
-  .heroAfter > *,
   .stage {
     opacity: 1;
     transition: none;

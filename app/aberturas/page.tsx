@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
-import { LEGACY_SITE } from "../links";
+import FadeIn from "../components/motion/FadeIn";
+import Reveal from "../components/motion/Reveal";
 import styles from "./aberturas.module.css";
 
 export const metadata: Metadata = {
@@ -13,11 +14,28 @@ export const metadata: Metadata = {
 
 const IMG = "/aberturas";
 
-const PRODUCTS = [
-  { title: "Ventanas", image: `${IMG}/producto-ventanas.webp`, href: `${LEGACY_SITE}/ventanas` },
-  { title: "Puertas", image: `${IMG}/producto-puertas.webp`, href: `${LEGACY_SITE}/puertas` },
-  { title: "Otros Productos", image: `${IMG}/producto-otros.webp`, href: `${LEGACY_SITE}/otros-productos` },
-  { title: "Vidrios", image: `${IMG}/producto-vidrios.webp`, href: `${LEGACY_SITE}/vidrios` },
+// Al hacer hover se muestra `text` (o la lista `items`, en grande) en lugar del título
+const PRODUCTS: { title: string; image: string; text?: string; items?: string[] }[] = [
+  {
+    title: "Ventanas",
+    image: `${IMG}/producto-ventanas.webp`,
+    text: "Te ofrecemos una amplia variedad de ventanas de aluminio que no solo transformarán tus espacios, sino que también te brindarán practicidad y confort en el día a día.",
+  },
+  {
+    title: "Puertas",
+    image: `${IMG}/producto-puertas.webp`,
+    text: "Nuestras puertas combinan diseño, resistencia y funcionalidad para brindar seguridad y estilo a cualquier espacio. Disponibles en una amplia variedad de modelos y acabados, garantizan un cierre hermético, excelente durabilidad y una estética moderna que se adapta a todo tipo de arquitectura.",
+  },
+  {
+    title: "Otros Productos",
+    image: `${IMG}/producto-otros.webp`,
+    items: ["Barandas", "Mamparas", "Piel de Vidrio", "Frentes Integrales"],
+  },
+  {
+    title: "Vidrios",
+    image: `${IMG}/producto-vidrios.webp`,
+    text: "Contamos con una amplia gama de vidrios que se adaptan a cada necesidad, desde opciones de seguridad hasta soluciones de aislamiento térmico y acústico.",
+  },
 ];
 
 const PROJECTS = [
@@ -25,19 +43,16 @@ const PROJECTS = [
     title: "Proyectos Residenciales",
     image: `${IMG}/proyecto-residencial.png`,
     icon: `${IMG}/icons/residencial.svg`,
-    href: `${LEGACY_SITE}/proyectos-residenciales`,
   },
   {
     title: "Proyectos Comerciales",
     image: `${IMG}/proyecto-comercial.webp`,
     icon: `${IMG}/icons/comercial.svg`,
-    href: `${LEGACY_SITE}/proyectos-comerciales`,
   },
   {
     title: "Proyectos de Gran Envergadura",
     image: `${IMG}/proyecto-gran-envergadura.webp`,
     icon: `${IMG}/icons/gran-envergadura.svg`,
-    href: `${LEGACY_SITE}/proyectos-de-gran-envergadura`,
   },
 ];
 
@@ -87,23 +102,32 @@ export default function AberturasPage() {
         {/* Productos */}
         <section className={styles.products}>
           <div className="container">
-            <h2 className={styles.lead}>
+            <FadeIn as="h2" className={styles.lead}>
               Especialistas en <strong>aberturas y cerramientos de aluminio.</strong>
-            </h2>
-            <ul className={styles.productGrid}>
+            </FadeIn>
+            <Reveal as="ul" className={styles.productGrid}>
               {PRODUCTS.map((p) => (
                 <li key={p.title}>
-                  <a href={p.href} className={styles.productCard}>
+                  {/* tabIndex: en pantallas táctiles el tap enfoca la card y muestra el texto */}
+                  <div className={styles.productCard} tabIndex={0}>
                     <Image src={p.image} alt="" fill sizes="(max-width: 700px) 50vw, 25vw" className={styles.cover} />
                     <span className={styles.productOverlay} aria-hidden />
-                    <span className={styles.productLabel}>
-                      {p.title}
-                      <span className={styles.productMore}>Ver +</span>
-                    </span>
-                  </a>
+                    <span className={styles.productLabel}>{p.title}</span>
+                    <div className={`${styles.productInfo} ${p.items ? styles.productInfoLarge : ""}`}>
+                      {p.items ? (
+                        <ul className={styles.productItems}>
+                          {p.items.map((item) => (
+                            <li key={item}>{item}</li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p>{p.text}</p>
+                      )}
+                    </div>
+                  </div>
                 </li>
               ))}
-            </ul>
+            </Reveal>
           </div>
         </section>
 
@@ -113,21 +137,19 @@ export default function AberturasPage() {
             <h2 className={styles.blueTitle}>
               Brindamos soluciones <strong>a medida.</strong>
             </h2>
-            <ul className={styles.projectGrid}>
+            <Reveal as="ul" className={styles.projectGrid}>
               {PROJECTS.map((p) => (
                 <li key={p.title} className={styles.projectCard}>
-                  <a href={p.href} className={styles.projectMedia} tabIndex={-1} aria-hidden>
+                  <div className={styles.projectMedia}>
                     <Image src={p.image} alt="" fill sizes="(max-width: 900px) 100vw, 33vw" className={styles.cover} />
-                  </a>
+                  </div>
                   <div className={styles.projectBar}>
-                    <a href={p.href} className={styles.projectLink}>
-                      {p.title}
-                    </a>
+                    <h3 className={styles.projectTitle}>{p.title}</h3>
                     <Image src={p.icon} alt="" width={22} height={22} />
                   </div>
                 </li>
               ))}
-            </ul>
+            </Reveal>
           </div>
         </section>
 
@@ -146,14 +168,10 @@ export default function AberturasPage() {
                 máximas prestaciones combinadas con un diseño de vanguardia.
               </p>
               <p>Contamos con dos sistemas que se adaptan a todos los requerimientos según el proyecto</p>
-              <div className={styles.systemButtons}>
-                <a href={`${LEGACY_SITE}/sistema-hydro`} className={styles.systemButton}>
-                  HYDRO
-                </a>
-                <a href={`${LEGACY_SITE}/sistema-mdt`} className={styles.systemButton}>
-                  MDT
-                </a>
-              </div>
+              <Reveal className={styles.systemButtons}>
+                <span className={styles.systemButton}>HYDRO</span>
+                <span className={styles.systemButton}>MDT</span>
+              </Reveal>
             </div>
           </div>
         </section>
@@ -211,7 +229,7 @@ export default function AberturasPage() {
         </section>
 
         {/* Nosotros */}
-        <section className={styles.about}>
+        <section className={` ${styles.about}`}>
           <Image src={`${IMG}/nosotros-fondo.webp`} alt="" fill sizes="100vw" className={styles.cover} />
           <div className={`container ${styles.aboutInner}`}>
             <Image src={`${IMG}/logo-sima-blanco.png`} alt="SIMA, sistemas de aberturas" width={200} height={64} className={styles.aboutLogo} />

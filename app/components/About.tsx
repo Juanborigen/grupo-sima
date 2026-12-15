@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ABERTURAS_URL, CONSTRUCCIONES_URL } from "../links";
 import Reveal from "./motion/Reveal";
+import { AfterTypewriter, TypewriterGroup, TypewriterTitle } from "./motion/Typewriter";
 import styles from "./About.module.css";
 
 const AREAS = [
@@ -37,18 +38,25 @@ export default function About() {
   return (
     <section id="nosotros" className={styles.section}>
       <div className="container">
-        <div className={styles.intro}>
-          <div>
-            <p className="eyebrow">Sobre Grupo SIMA</p>
-            <h2 className="section-title">
-              Una misma identidad, <strong>distintas capacidades.</strong>
-            </h2>
+        <TypewriterGroup>
+          <div className={styles.intro}>
+            <div>
+              <p className="eyebrow">Sobre Grupo SIMA</p>
+              <TypewriterTitle
+                className="section-title"
+                lead="Una misma identidad, "
+                strong="distintas capacidades."
+                startOnView
+              />
+            </div>
+            <AfterTypewriter as="p" className={styles.lead}>
+              Grupo SIMA reúne distintas capacidades bajo una misma identidad.
+            </AfterTypewriter>
+            <AfterTypewriter as="p" delay={0.2} className={`${styles.lead} ${styles.leadStrong}`}>
+              Planificación, experiencia y compromiso en cada proyecto.
+            </AfterTypewriter>
           </div>
-          <p className={styles.lead}>Grupo SIMA reúne distintas capacidades bajo una misma identidad.</p>
-          <p className={`${styles.lead} ${styles.leadStrong}`}>
-            Planificación, experiencia y compromiso en cada proyecto.
-          </p>
-        </div>
+        </TypewriterGroup>
 
         <Reveal as="ul" className={styles.cards}>
           {AREAS.map((area) => (

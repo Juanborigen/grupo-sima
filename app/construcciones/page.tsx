@@ -5,8 +5,8 @@ import Footer from "../components/Footer";
 import Header from "../components/Header";
 import FadeIn from "../components/motion/FadeIn";
 import InView from "../components/motion/InView";
+import { AfterTypewriter, TypewriterGroup, TypewriterTitle } from "../components/motion/Typewriter";
 import { WHATSAPP_URL } from "../links";
-import HeroTitle from "./HeroTitle";
 import ServicesShowcase, { type Service } from "./ServicesShowcase";
 import styles from "./construcciones.module.css";
 
@@ -97,14 +97,17 @@ export default function ConstruccionesPage() {
         <section className={styles.hero}>
           <div className={styles.heroCopy}>
             <p className={styles.kicker}>Grupo SIMA · Construcciones</p>
-            <HeroTitle lead="Construimos desde " strong="la planificación.">
-              <p className={styles.heroText}>
+            <TypewriterGroup>
+              <TypewriterTitle as="h1" className={styles.heroTitle} lead="Construimos desde " strong="la planificación." />
+              <AfterTypewriter as="p" className={styles.heroText}>
                 Planificamos y ejecutamos obras desde la base hasta la entrega con un proceso claro.
-              </p>
-              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={styles.heroCta}>
-                Pedí tu presupuesto ahora
-              </a>
-            </HeroTitle>
+              </AfterTypewriter>
+              <AfterTypewriter delay={0.15}>
+                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={styles.heroCta}>
+                  Pedí tu presupuesto ahora
+                </a>
+              </AfterTypewriter>
+            </TypewriterGroup>
           </div>
           <div className={styles.heroMedia}>
             <Image

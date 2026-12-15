@@ -1,7 +1,7 @@
 .footer {
   background: var(--color-footer);
   color: #fff;
-  padding: 25px 0 40px;
+  padding: 25px 0 20px;
 }
 
 .grid {
@@ -116,13 +116,23 @@
 
 /* Línea propia, debajo de todo el contenido del footer */
 .credit {
-  padding-top: 56px;
+  padding-top: 80px;
   text-align: center;
   white-space: nowrap;
   font-family: var(--font-poppins), sans-serif;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
   color: rgba(255, 255, 255, 0.5);
+}
+
+.creditLink {
+  transition: color 0.2s;
+}
+
+.creditLink:hover {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .credit strong {

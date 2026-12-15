@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useTypewriterDone } from "./Typewriter";
 
 type CountUpProps = {
   /** Valor final */
@@ -11,14 +12,18 @@ type CountUpProps = {
 
 const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
 
-/** Cuenta de 0 hasta `to` la primera vez que el número entra en pantalla. */
+/**
+ * Cuenta de 0 hasta `to` la primera vez que el número entra en pantalla.
+ * Dentro de un <TypewriterGroup> espera a que termine de escribirse el título.
+ */
 export default function CountUp({ to, duration = 1600 }: CountUpProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const [value, setValue] = useState(0);
+  const ready = useTypewriterDone();
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || !ready) return;
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setValue(to);
@@ -45,7 +50,7 @@ export default function CountUp({ to, duration = 1600 }: CountUpProps) {
       observer.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, [to, duration]);
+  }, [to, duration, ready]);
 
   // El valor final invisible reserva el ancho para que el layout no salte mientras cuenta
   return (

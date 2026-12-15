@@ -7,9 +7,6 @@ export const WHATSAPP_URL = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMB
 export const ABERTURAS_URL = "/aberturas";
 export const CONSTRUCCIONES_URL = "/construcciones";
 
-/** Web anterior (WordPress): todavía aloja las páginas de productos, sistemas y proyectos. */
-export const LEGACY_SITE = "https://grupo-sima.com.ar";
-
 export const EL_CERVAL_URL =
   "https://drive.google.com/drive/folders/1kBNEw_RJfws_CM_-mqcDXFYy4qbV_6xF";
 

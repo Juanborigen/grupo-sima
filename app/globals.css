@@ -15,7 +15,9 @@
 
   --container: 1290px;
   --gutter: clamp(20px, 5vw, 110px);
-  --header-h: 87px;
+  --header-h: 96px;
+  /* Alto del header una vez que se scrollea hacia abajo */
+  --header-h-compact: 74px;
 }
 
 *,
@@ -26,7 +28,8 @@
 
 /* El scroll suave lo maneja Lenis (components/SmoothScroll); scroll-behavior: smooth lo interfiere */
 html {
-  scroll-padding-top: var(--header-h);
+  /* Al navegar a un ancla se baja, así que el header ya está compacto */
+  scroll-padding-top: var(--header-h-compact);
 }
 
 body {
@@ -102,8 +105,16 @@ img {
   border: 1px solid var(--color-primary);
 }
 
-.btn-primary:hover {
-  background: #14518f;
+/* Hover de los botones azules: fondo blanco, borde azul y texto negro */
+.btn-primary {
+  transition-duration: 0.3s;
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  background: #fff;
+  border-color: var(--color-primary);
+  color: var(--color-ink);
 }
 
 .btn-outline-light {

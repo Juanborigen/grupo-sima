@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ABERTURAS_URL, CONSTRUCCIONES_URL, WHATSAPP_NUMBER, WHATSAPP_URL } from "../links";
 import styles from "./Footer.module.css";
 
@@ -81,7 +82,9 @@ export default function Footer() {
       </div>
 
       <p className={`container ${styles.credit}`}>
-        Created by <strong>Hippo</strong> | All Right Reserved
+        <Link href="https://thehipposoft.com" target="_blank" rel="noopener noreferrer" className={styles.creditLink}>
+          Created by <strong>Hippo</strong> | All Right Reserved
+        </Link>
       </p>
     </footer>
   );
